@@ -1,0 +1,25 @@
+asgiref==3.11.0
+charset-normalizer==3.4.4
+Django==6.0
+django-crispy-forms==2.5
+pillow==12.0.0
+python-constraint==1.4.0
+python-dateutil==2.9.0.post0
+reportlab==4.4.6
+six==1.17.0
+sqlparse==0.5.5
+tzdata==2025.3
+# The line below installs the packages listed in this requirements file
+#pip install -r requirements.txt
+# Run the development server
+#python manage.py runserver
+
+# You should see:
+# Starting development server at http://127.0.0.1:8000/
+# Quit the server with CTRL-BREAK.
+
+# Create initial database (SQLite for development)
+#python manage.py migrate
+
+# Create admin account
+#python manage.py createsuperuser
