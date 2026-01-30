@@ -1,0 +1,117 @@
+{% extends 'base/base.html' %} {% block title %}Student Dashboard{% endblock %}
+{% block content %}
+<div class="mb-4">
+  <h2>
+    <i class="fas fa-user-graduate me-2"></i>Welcome, {{
+    student.user.get_full_name }}!
+  </h2>
+  <p class="text-muted mb-0">{{ group.name }} - {{ student.student_id }}</p>
+</div>
+
+<!-- Stats -->
+<div class="row mb-4">
+  <div class="col-md-6">
+    <div class="card text-center">
+      <div class="card-body">
+        <i class="fas fa-calendar-day fa-2x text-primary mb-2"></i>
+        <h3>{{ today_classes.count }}</h3>
+        <p class="text-muted mb-0">Classes Today</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card text-center">
+      <div class="card-body">
+        <i class="fas fa-calendar-check fa-2x text-success mb-2"></i>
+        <h3>{{ upcoming_classes.count }}</h3>
+        <p class="text-muted mb-0">Upcoming Classes</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Today's Schedule -->
+<div class="card mb-4">
+  <div class="card-header">
+    <h5 class="mb-0">
+      <i class="fas fa-calendar-day me-2"></i>Today's Schedule - {{
+      today|date:"l, F d, Y" }}
+    </h5>
+  </div>
+  <div class="card-body">
+    {% if today_classes %}
+    <div class="schedule-grid">
+      {% for schedule in today_classes %}
+      <div class="schedule-item" style="border-left-color: #3788d8">
+        <div class="d-flex justify-content-between align-items-start mb-2">
+          <h6 class="mb-0">{{ schedule.subject.name }}</h6>
+          <span class="badge bg-primary"
+            >{{ schedule.timeslot.start_time|time:"H:i" }}</span
+          >
+        </div>
+        <p class="text-muted small mb-1">
+          <i class="fas fa-chalkboard-teacher me-1"></i>{{
+          schedule.teacher.user.get_full_name }}
+        </p>
+        <p class="text-muted small mb-0">
+          <i class="fas fa-door-open me-1"></i>{{ schedule.room.name }}
+        </p>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-muted mb-0">
+      No classes scheduled for today. Enjoy your free day!
+    </p>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Weekly Schedule -->
+<div class="card">
+  <div class="card-header">
+    <h5 class="mb-0"><i class="fas fa-list me-2"></i>This Week's Classes</h5>
+  </div>
+  <div class="card-body">
+    {% if upcoming_classes %}
+    <div class="table-responsive">
+      <table class="table table-hover">
+        <thead>
+          <tr>
+            <th>Date & Time</th>
+            <th>Subject</th>
+            <th>Teacher</th>
+            <th>Room</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for schedule in upcoming_classes %}
+          <tr>
+            <td>
+              <strong>{{ schedule.date|date:"D, M d" }}</strong><br />
+              <small class="text-muted"
+                >{{ schedule.timeslot.start_time|time:"H:i" }} - {{
+                schedule.timeslot.end_time|time:"H:i" }}</small
+              >
+            </td>
+            <td>
+              <div style="border-left-color: #3788d8">
+                <strong>{{ schedule.subject.code }}</strong><br />
+                <small>{{ schedule.subject.name }}</small>
+              </div>
+            </td>
+            <td>{{ schedule.teacher.user.get_full_name }}</td>
+            <td>
+              <i class="fas fa-door-open me-1"></i>{{ schedule.room.name }}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="text-muted mb-0">No upcoming classes this week.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

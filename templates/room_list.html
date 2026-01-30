@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Rooms</title>
+  </head>
+  <body>
+    <h1>Rooms</h1>
+
+    <p>
+      <a href="/dashboard/">Back to Dashboard</a> |
+      <a href="/logout/">Logout</a>
+    </p>
+
+    {% if rooms %}
+    <table border="1" cellpadding="10">
+      <tr>
+        <th>Name</th>
+        <th>Type</th>
+        <th>Capacity</th>
+        <th>Building</th>
+        <th>Floor</th>
+        <th>Equipment</th>
+      </tr>
+      {% for room in rooms %}
+      <tr>
+        <td><strong>{{ room.name }}</strong></td>
+        <td>{{ room.get_room_type_display }}</td>
+        <td>{{ room.capacity }}</td>
+        <td>{{ room.building }}</td>
+        <td>{{ room.floor }}</td>
+        <td>{{ room.get_equipment_list }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% else %}
+    <p>No rooms found.</p>
+    {% endif %}
+  </body>
+</html>

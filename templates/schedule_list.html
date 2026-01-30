@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Schedules</title>
+  </head>
+  <body>
+    <h1>Schedules</h1>
+
+    <p>
+      <a href="/dashboard/">Back to Dashboard</a> |
+      <a href="/logout/">Logout</a>
+    </p>
+
+    {% if schedules %}
+    <table border="1" cellpadding="10">
+      <tr>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Subject</th>
+        <th>Teacher</th>
+        <th>Group</th>
+        <th>Room</th>
+      </tr>
+      {% for schedule in schedules %}
+      <tr>
+        <td>{{ schedule.date }}</td>
+        <td>
+          {{ schedule.timeslot.start_time }} - {{ schedule.timeslot.end_time }}
+        </td>
+        <td>{{ schedule.subject.name }}</td>
+        <td>{{ schedule.teacher.user.get_full_name }}</td>
+        <td>{{ schedule.group.name }}</td>
+        <td>{{ schedule.room.name }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% else %}
+    <p>No schedules found.</p>
+    {% endif %}
+  </body>
+</html>
